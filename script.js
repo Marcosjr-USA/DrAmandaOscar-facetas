@@ -11,7 +11,7 @@ const status = document.querySelector('#form-status');
 
 // Meta Pixel: não carrega nem envia PageView antes do aceite explícito.
 // Não enviar nome, telefone, bairro ou expectativa financeira ao Pixel.
-const META_PIXEL_ID = '846286085159032';
+const META_PIXEL_ID = '1823742978883295';
 const consentBanner = document.querySelector('#consent-banner');
 const consentKey = 'amanda-marketing-consent-v2';
 let metaLoaded = false;
