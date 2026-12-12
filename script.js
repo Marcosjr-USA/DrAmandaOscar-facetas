@@ -151,8 +151,16 @@ function startDilectaMetrics(page) {
   }
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href]');
-    if (a?.hostname === 'wa.me') record(a.matches('.whatsapp,.whatsapp-float') ? 'whatsapp_flutuante' : 'whatsapp');
-    if (a?.hostname === 'app.simplesdental.com') record('agendamento');
+    if (window['ga-disable-' + id]) return;
+    const button = a?.hostname === 'wa.me'
+      ? (a.matches('.whatsapp,.whatsapp-float') ? 'whatsapp_flutuante' : 'whatsapp')
+      : a?.hostname === 'app.simplesdental.com' ? 'agendamento' : '';
+    if (button) {
+      const uid = Array.from(crypto.getRandomValues(new Uint8Array(16)), n=>n.toString(16).padStart(2,'0')).join('');
+      const body = new URLSearchParams({tipo:'clique_v1',pagina:page,botao:button,medicao:'on',uid});
+      fetch(LEAD_WEBHOOK_URL, {method:'POST',mode:'no-cors',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,body}).catch(()=>{});
+      record(button);
+    }
     if (e.target.closest('#choices button')) {
       record('inicio_formulario',true);
       record('etapa_' + (step + 1),true);
