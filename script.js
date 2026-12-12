@@ -1,11 +1,25 @@
+// Atribuição agregada por anúncio, sem cookies nem identificadores de visitantes.
+const origemAnuncio = (() => {
+  const q = new URLSearchParams(location.search);
+  const ids = ['utm_campaign','utm_term','utm_content'];
+  if(q.get('utm_medium') !== 'paid_social' || !ids.every(k => /^[0-9]{10,22}$/.test(q.get(k)))) return {};
+  const src = (q.get('utm_source') || '').toLowerCase();
+  return {utm_medium:'paid_social',utm_source:/^(fb|ig|an|msg|threads|th|facebook|instagram|messenger)$/.test(src)?src:'meta',
+    ...Object.fromEntries(ids.map(k=>[k,q.get(k)]))};
+})();
+function dadosCadastro(form){
+  const fields = new FormData(form);
+  for(const [k,v] of Object.entries(origemAnuncio)) fields.set(k,v);
+  return fields;
+}
 
-// Totais próprios: somente página e nome de evento, sem identificadores.
+// Totais por página e anúncio.
 (function daily(pagina,url){
   const seen = new Set();
   function sum(evento,once=false){
     if(once && seen.has(evento))return;
     seen.add(evento);
-    const body=new URLSearchParams({tipo:'total_v2',pagina,evento});
+    const body=new URLSearchParams({tipo:'total_v2',pagina,evento,...origemAnuncio});
     fetch(url,{method:'POST',mode:'no-cors',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,body}).catch(()=>{});
   }
   document.addEventListener('click',e=>{
@@ -141,7 +155,7 @@ form?.addEventListener('submit', async event => {
   const button = form.querySelector('button[type=submit]');
   button.disabled = true;
   status.textContent = 'Enviando...';
-  form.elements.origem.value = location.href;
+  form.elements.origem.value = location.origin + location.pathname;
   const allowMeasurement = form.elements.medicao.checked;
   try { localStorage.setItem(consentKey, allowMeasurement ? 'accepted' : 'rejected'); } catch (_) { /* storage indisponível */ }
   if (allowMeasurement) { loadMetaPixel(); loadGoogleAnalytics(); }
@@ -152,7 +166,7 @@ form?.addEventListener('submit', async event => {
     await fetch(LEAD_WEBHOOK_URL, {
       method: 'POST',
       mode: 'no-cors',
-      body: new FormData(form)
+      body: dadosCadastro(form)
     });
     status.textContent = 'Seu cadastro foi enviado. Nossa equipe falará com você em breve.';
     form.reset();
