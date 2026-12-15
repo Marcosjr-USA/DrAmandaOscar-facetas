@@ -27,3 +27,29 @@
 @media(max-width:370px){.brand strong{font-size:13px}.nav-cta{font-size:8px;max-width:118px}.hero h1{font-size:clamp(2.5rem,10.5vw,3rem)}.hero{padding-top:84px}}
 .consent-banner[hidden]{display:none}.consent-banner{position:fixed;z-index:80;left:16px;bottom:16px;max-width:520px;background:#f8f5ef;color:#142120;border:1px solid #d9b57b;box-shadow:0 15px 45px rgba(0,0,0,.25);padding:18px;font-size:13px}.consent-banner p{margin:0 0 12px}.consent-banner div{display:flex;gap:10px}.consent-banner button{flex:1;border:1px solid #142120;padding:9px 12px;background:transparent;color:#142120;cursor:pointer;font:inherit;font-size:12px;line-height:1.2;min-height:42px}.consent-banner button:hover,.consent-banner button:focus-visible{background:#142120;color:#fff}footer button{background:none;border:0;color:inherit;font:inherit;text-transform:inherit;letter-spacing:inherit;cursor:pointer;padding:0}footer button:hover{text-decoration:underline}@media(max-width:800px){.consent-banner{left:10px;right:10px;bottom:10px;max-width:none;padding:12px;font-size:11px}.consent-banner button{padding:7px 8px;font-size:11px}body.consent-visible .whatsapp{bottom:145px}footer{gap:12px}}
 .honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+
+.hero-copy{max-width:860px}
+.hero h1{font-size:clamp(3.5rem,6.7vw,6.7rem);line-height:1.02}
+.hero .lead{max-width:560px;color:#f5f2eb;line-height:1.55}
+.hero-actions{gap:14px;margin-top:26px}
+.hero-actions .button{gap:12px;min-height:56px;padding:14px 22px;letter-spacing:.08em}
+.hero-actions .contact-symbol{width:22px;height:22px;flex:none;fill:currentColor}
+.hero .clinical-note{max-width:505px;color:#e0e0d9}
+.hero-results{display:inline-block;margin-top:18px;color:#f5dfbb;font-size:14px;border-bottom:1px solid var(--gold);padding:4px 0}
+@media(max-width:800px){.hero-results{font-size:13px;margin-top:10px}.hero .clinical-note{padding-right:44px}.hero-media .veil{background:linear-gradient(90deg,#071716db,#0717167a),linear-gradient(0deg,#07171699,transparent)}}
+.exit-panel h2{font-size:clamp(1.9rem,4vw,2.7rem);line-height:1.07}
+@media(max-width:800px){
+ .hero{padding:100px 22px 148px}
+ .hero h1{font-size:clamp(2rem,10.1vw,4.1rem);margin-bottom:16px}
+ .hero .lead{font-size:16px;line-height:1.43}
+ .hero-actions{display:grid;gap:10px;margin-top:20px;max-width:380px}
+ .hero-actions .button{width:100%;min-height:49px;padding:10px;letter-spacing:.06em;font-size:12px}
+ .hero .clinical-note{font-size:11px;max-width:360px}
+ .exit-panel input:not([type=checkbox]){font-size:16px}
+}
+@media(max-width:480px) and (max-height:720px){
+ .hero{padding:86px 18px 154px;align-items:start}
+ .hero .lead{font-size:14px}
+ .hero-actions{margin-top:12px}
+ .hero .eyebrow{margin-bottom:10px}
+}
