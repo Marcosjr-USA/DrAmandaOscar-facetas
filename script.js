@@ -170,6 +170,10 @@ if (matchMedia('(pointer:coarse)').matches && history.pushState) {
 
 form?.addEventListener('submit', async event => {
   event.preventDefault();
+  if(form.elements.nome.value.trim().length<3 || form.elements.telefone.value.replace(/\D/g,'').length<10 || !/^\+?[\d\s().-]{10,24}$/.test(form.elements.telefone.value.trim())){
+    status.textContent='Confira seu nome e o telefone com DDD.';
+    return;
+  }
   if(testeDilecta){ status.textContent='Teste concluído. Nenhum cadastro enviado.'; return; }
   if (!form.reportValidity()) return;
   if (form.elements.website.value) {
@@ -181,6 +185,7 @@ form?.addEventListener('submit', async event => {
     return;
   }
   const button = form.querySelector('button[type=submit]');
+  if(button.disabled)return;
   button.disabled = true;
   status.textContent = 'Enviando...';
   form.elements.origem.value = location.origin + location.pathname;
@@ -199,11 +204,10 @@ form?.addEventListener('submit', async event => {
     status.textContent = 'Seu cadastro foi enviado. Nossa equipe falará com você em breve.';
     form.reset();
     // Mantém a confirmação visível por 3 segundos e fecha o pop-up suavemente.
-    window.setTimeout(closeExitModal, 3000);
+    window.setTimeout(()=>{ closeExitModal(); button.disabled=false; }, 3000);
   } catch (error) {
     status.textContent = 'Não foi possível enviar. Tente novamente ou fale pelo WhatsApp.';
     console.error('Falha no envio do formulário:', error);
-  } finally {
     button.disabled = false;
   }
 });
